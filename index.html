@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Studio Pro — Rangli va Gradient QR Generatori</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <h1>QR Code <span>Studio</span></h1>
+        <div class="lang-switcher" id="lang-switcher">
+          <button type="button" class="lang-btn active" data-lang="uz">UZ</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        </div>
+      </div>
+      <p data-i18n="subtitle">Shablon tanlang, gradient rang bering va yuqori sifatda yuklab oling</p>
+    </header>
+
+    <main class="studio-grid">
+      <!-- Boshqaruv paneli -->
+      <section class="controls">
+        <!-- 6 ta Shablon tanlash tugmalari -->
+        <div class="tabs" id="template-tabs">
+          <button type="button" class="tab-btn active" data-type="url" data-i18n="tab_url">🔗 Havola</button>
+          <button type="button" class="tab-btn" data-type="wifi" data-i18n="tab_wifi">📶 Wi-Fi</button>
+          <button type="button" class="tab-btn" data-type="telegram">✈️ Telegram</button>
+          <button type="button" class="tab-btn" data-type="vcard">👤 vCard</button>
+          <button type="button" class="tab-btn" data-type="location" data-i18n="tab_loc">📍 Lokatsiya</button>
+          <button type="button" class="tab-btn" data-type="phone" data-i18n="tab_phone">📞 Telefon</button>
+        </div>
+
+        <!-- 1. Havola / Matn formasi -->
+        <div class="template-form active" id="form-url">
+          <div class="input-group">
+            <label for="qr-text" data-i18n="lbl_url">Havola yoki matn:</label>
+            <input type="text" id="qr-text" placeholder="https://github.com/davronbek-m" value="https://github.com">
+          </div>
+        </div>
+
+        <!-- 2. Wi-Fi formasi -->
+        <div class="template-form" id="form-wifi">
+          <div class="row">
+            <div class="input-group">
+              <label for="wifi-ssid" data-i18n="lbl_ssid">Tarmoq nomi (SSID):</label>
+              <input type="text" id="wifi-ssid" placeholder="Home_WiFi">
+            </div>
+            <div class="input-group">
+              <label for="wifi-pass" data-i18n="lbl_pass">Parol:</label>
+              <input type="text" id="wifi-pass" placeholder="parol1234">
+            </div>
+          </div>
+          <div class="input-group" style="margin-top: 12px;">
+            <label for="wifi-enc" data-i18n="lbl_enc">Xavfsizlik turi:</label>
+            <select id="wifi-enc">
+              <option value="WPA">WPA/WPA2 (Tavsiya etiladi)</option>
+              <option value="WEP">WEP</option>
+              <option value="nopass">Parolsiz (Ochiq)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 3. Telegram formasi -->
+        <div class="template-form" id="form-telegram">
+          <div class="row">
+            <div class="input-group">
+              <label for="tg-user" data-i18n="lbl_tg_user">Username (@ belgisiz):</label>
+              <input type="text" id="tg-user" placeholder="username">
+            </div>
+            <div class="input-group">
+              <label for="tg-msg" data-i18n="lbl_tg_msg">Tayyor xabar (ixtiyoriy):</label>
+              <input type="text" id="tg-msg" placeholder="Assalomu alaykum!">
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. vCard formasi -->
+        <div class="template-form" id="form-vcard">
+          <div class="row">
+            <div class="input-group">
+              <label for="vc-name" data-i18n="lbl_vc_name">Ism va familiya:</label>
+              <input type="text" id="vc-name" placeholder="Davronbek Mullojonov">
+            </div>
+            <div class="input-group">
+              <label for="vc-phone" data-i18n="lbl_vc_phone">Telefon raqam:</label>
+              <input type="text" id="vc-phone" placeholder="+998901234567">
+            </div>
+          </div>
+          <div class="row" style="margin-top: 12px;">
+            <div class="input-group">
+              <label for="vc-email">Email:</label>
+              <input type="email" id="vc-email" placeholder="info@example.com">
+            </div>
+            <div class="input-group">
+              <label for="vc-org" data-i18n="lbl_vc_org">Kompaniya / Lavozim:</label>
+              <input type="text" id="vc-org" placeholder="Frontend Developer">
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Lokatsiya formasi -->
+        <div class="template-form" id="form-location">
+          <div class="row">
+            <div class="input-group">
+              <label for="loc-lat" data-i18n="lbl_lat">Kenglik (Latitude):</label>
+              <input type="text" id="loc-lat" placeholder="41.311081">
+            </div>
+            <div class="input-group">
+              <label for="loc-lng" data-i18n="lbl_lng">Uzunlik (Longitude):</label>
+              <input type="text" id="loc-lng" placeholder="69.240562">
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Telefon formasi -->
+        <div class="template-form" id="form-phone">
+          <div class="input-group">
+            <label for="phone-num" data-i18n="lbl_phone">Telefon raqam:</label>
+            <input type="text" id="phone-num" placeholder="+998901234567">
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <!-- Tayyor gradient palitralari (Presets) -->
+        <div class="input-group">
+          <label data-i18n="lbl_presets">Tayyor rang palitralari (Presets):</label>
+          <div class="presets-row" id="presets-container">
+            <button type="button" class="preset-btn active" data-c1="#2563eb" data-c2="#9333ea" data-bg="#ffffff">
+              <span class="preset-circle" style="background: linear-gradient(135deg, #2563eb, #9333ea);"></span>
+              <span>Okean</span>
+            </button>
+            <button type="button" class="preset-btn" data-c1="#f97316" data-c2="#db2777" data-bg="#ffffff">
+              <span class="preset-circle" style="background: linear-gradient(135deg, #f97316, #db2777);"></span>
+              <span>Sunset</span>
+            </button>
+            <button type="button" class="preset-btn" data-c1="#059669" data-c2="#0d9488" data-bg="#ffffff">
+              <span class="preset-circle" style="background: linear-gradient(135deg, #059669, #0d9488);"></span>
+              <span>Zumrad</span>
+            </button>
+            <button type="button" class="preset-btn" data-c1="#dc2626" data-c2="#f59e0b" data-bg="#ffffff">
+              <span class="preset-circle" style="background: linear-gradient(135deg, #dc2626, #f59e0b);"></span>
+              <span>Olov</span>
+            </button>
+            <button type="button" class="preset-btn" data-c1="#1e293b" data-c2="#475569" data-bg="#ffffff">
+              <span class="preset-circle" style="background: linear-gradient(135deg, #1e293b, #475569);"></span>
+              <span>Grafit</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Rang rejimi va Fon -->
+        <div class="row">
+          <div class="input-group">
+            <label for="color-mode" data-i18n="lbl_color_mode">Rang rejimi:</label>
+            <select id="color-mode">
+              <option value="single" data-i18n="opt_single">Bitta rang</option>
+              <option value="gradient" selected data-i18n="opt_gradient">Gradient (2 rangli)</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <div class="bg-header">
+              <label for="bg-color" data-i18n="lbl_bg">Fon rangi:</label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="transparent-bg">
+                <span data-i18n="lbl_transparent">Shaffof</span>
+              </label>
+            </div>
+            <input type="color" id="bg-color" value="#ffffff">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="input-group">
+            <label for="dot-color-1" data-i18n="lbl_c1">1-rang (Asosiy):</label>
+            <input type="color" id="dot-color-1" value="#2563eb">
+          </div>
+          <div class="input-group" id="gradient-color-group">
+            <label for="dot-color-2" data-i18n="lbl_c2">2-rang (Gradient):</label>
+            <input type="color" id="dot-color-2" value="#9333ea">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="input-group">
+            <label for="dot-style" data-i18n="lbl_dots">Nuqtalar shakli:</label>
+            <select id="dot-style">
+              <option value="rounded">Yumaloq (Rounded)</option>
+              <option value="dots">Doira (Dots)</option>
+              <option value="classy">Klassik (Classy)</option>
+              <option value="square">Kvadrat (Square)</option>
+              <option value="extra-rounded">Katta yumaloq</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="corner-style" data-i18n="lbl_corners">Burchak shakli:</label>
+            <select id="corner-style">
+              <option value="extra-rounded">Yumaloq</option>
+              <option value="square">Kvadrat</option>
+              <option value="dot">Doira</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Tayyor ikonkalar va Logotip yuklash -->
+        <div class="input-group">
+          <label data-i18n="lbl_logo">Markaziy logotip yoki tayyor ikonka:</label>
+          <div class="quick-icons" id="quick-icons">
+            <button type="button" class="icon-btn" data-icon="telegram" title="Telegram">✈️</button>
+            <button type="button" class="icon-btn" data-icon="instagram" title="Instagram">📸</button>
+            <button type="button" class="icon-btn" data-icon="youtube" title="YouTube">▶️</button>
+            <button type="button" class="icon-btn" data-icon="whatsapp" title="WhatsApp">💬</button>
+            <button type="button" class="icon-btn" data-icon="wifi" title="Wi-Fi">📶</button>
+          </div>
+          <div class="file-row">
+            <input type="file" id="logo-upload" accept="image/*">
+            <button type="button" id="clear-logo" class="btn-small" style="display:none;" data-i18n="btn_remove">O‘chirish</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Natija va yuklab olish -->
+      <section class="preview-card">
+        <div id="canvas-wrapper" class="canvas-wrapper">
+          <div id="canvas-container"></div>
+        </div>
+
+        <!-- Skanerlanish ko'rsatkichi -->
+        <div id="contrast-badge" class="contrast-badge good">
+          ✅ A’lo darajada o‘qiladi
+        </div>
+
+        <!-- O'lcham (Resolution) tanlash -->
+        <div class="resolution-row">
+          <label for="export-size" data-i18n="lbl_size">Sifat (O‘lcham):</label>
+          <select id="export-size">
+            <option value="512">512 × 512 px (Standart)</option>
+            <option value="1024" selected>1024 × 1024 px (HD Chop etish)</option>
+            <option value="2048">2048 × 2048 px (Ultra Banner)</option>
+          </select>
+        </div>
+
+        <div class="download-actions">
+          <button type="button" id="download-png" class="btn primary">PNG</button>
+          <button type="button" id="download-svg" class="btn secondary">SVG</button>
+          <button type="button" id="copy-png" class="btn copy-btn" data-i18n="btn_copy">📋 Nusxalash</button>
+        </div>
+
+        <!-- Oxirgi QR-kodlar tarixi -->
+        <div class="history-section">
+          <div class="history-header">
+            <span data-i18n="lbl_history">Oxirgi QR-kodlar</span>
+            <button type="button" id="clear-history" class="btn-text" data-i18n="btn_clear">Tozalash</button>
+          </div>
+          <div id="history-list" class="history-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
